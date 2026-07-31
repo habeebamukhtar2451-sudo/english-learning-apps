@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS Master - Duolingo-Style English Learning</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheet Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>IELTS<span class="logo-accent">Master</span></span>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="learn-tab">
+          <i class="fa-solid fa-house"></i> Learn
+        </button>
+        <button class="nav-btn" data-tab="dashboard-tab">
+          <i class="fa-solid fa-book-open"></i> Grammar Rules
+        </button>
+        <button class="nav-btn" data-tab="dictionary-tab">
+          <i class="fa-solid fa-spell-check"></i> Lexicon Dictionary
+        </button>
+        <button class="nav-btn" data-tab="profile-tab">
+          <i class="fa-solid fa-user-astronaut"></i> Profile & Band
+        </button>
+      </nav>
+
+      <!-- USER XP & STREAK DISPLAY -->
+      <div class="user-stats">
+        <div class="stat-badge streak">
+          <i class="fa-solid fa-fire"></i> <span id="user-streak">0</span> Days
+        </div>
+        <div class="stat-badge xp">
+          <i class="fa-solid fa-bolt"></i> <span id="user-xp">0</span> XP
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+
+    <!-- ================= 1. LEARN TAB (DAY-BY-DAY CURRICULUM) ================= -->
+    <section id="learn-tab" class="tab-content active">
+      <div class="learning-path-container">
+        
+        <!-- SIDEBAR: DAY SELECTOR -->
+        <aside class="days-sidebar">
+          <h3 class="sidebar-title"><i class="fa-solid fa-map-location-dot"></i> Learning Path</h3>
+          <div id="days-list" class="days-list">
+            <!-- Dynamic Days render via app.js -->
+          </div>
+        </aside>
+
+        <!-- MAIN LESSON WORKSPACE -->
+        <div class="lesson-workspace">
+          
+          <!-- LESSON HEADER & PROGRESS BAR -->
+          <div class="workspace-header">
+            <h2 id="lesson-title">Day 1: Present Simple Tense & IELTS Fundamentals</h2>
+            <div class="step-progress-wrapper">
+              <div class="progress-bar-bg">
+                <div id="lesson-progress-bar" class="progress-bar-fill" style="width: 25%;"></div>
+              </div>
+              <span id="progress-text">Step 1 of 4</span>
+            </div>
+          </div>
+
+          <!-- STEP TABS NAVIGATION -->
+          <div class="step-navigation">
+            <button class="step-tab-btn active" data-step="1">
+              <span class="step-num">1</span> Lecture
+            </button>
+            <button class="step-tab-btn" data-step="2">
+              <span class="step-num">2</span> Word Order
+            </button>
+            <button class="step-tab-btn" data-step="3">
+              <span class="step-num">3</span> Voice Test
+            </button>
+            <button class="step-tab-btn" data-step="4">
+              <span class="step-num">4</span> IELTS Quiz
+            </button>
+          </div>
+
+          <!-- STEP 1: IELTS DEEP MINI-LECTURE (5-10 MINS) -->
+          <div id="step-1" class="step-content active">
+            <div class="lecture-card card-3d">
+              <div class="card-header">
+                <i class="fa-solid fa-book-bookmark"></i> 
+                <span>Interactive IELTS Lecture</span>
+              </div>
+              <div id="lecture-body" class="lecture-body">
+                <!-- Deep lecture content injected dynamically -->
+              </div>
+              <div class="card-actions">
+                <button id="btn-listen-lecture" class="btn-3d btn-secondary">
+                  <i class="fa-solid fa-volume-high"></i> Listen Sentence Audio
+                </button>
+                <button id="btn-next-to-step2" class="btn-3d btn-primary">
+                  Continue to Step 2 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: GAMIFIED WORD ORDER ARRANGEMENT -->
+          <div id="step-2" class="step-content">
+            <div class="arrange-card card-3d">
+              <div class="card-header">
+                <i class="fa-solid fa-puzzle-piece"></i>
+                <span>Arrange Words in Correct Order</span>
+              </div>
+              
+              <p class="instruction">Tap or drag the words below to construct a grammatically correct IELTS sentence:</p>
+              
+              <!-- DROP TARGET ZONE -->
+              <div id="sentence-drop-zone" class="sentence-drop-zone">
+                <span class="placeholder-text">Click word chips below to place them here...</span>
+              </div>
+
+              <!-- AVAILABLE WORD CHIPS -->
+              <div id="word-chips-container" class="word-chips-container">
+                <!-- Dynamic Chips -->
+              </div>
+
+              <div id="step2-feedback" class="feedback-msg"></div>
+
+              <div class="card-actions">
+                <button id="btn-reset-words" class="btn-3d btn-secondary">
+                  <i class="fa-solid fa-rotate-left"></i> Reset
+                </button>
+                <button id="btn-check-sentence" class="btn-3d btn-success">
+                  <i class="fa-solid fa-check-double"></i> Check Sentence
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: VOICE PRONUNCIATION & ACCENT TEST -->
+          <div id="step-3" class="step-content">
+            <div class="voice-card card-3d">
+              <div class="card-header">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>IELTS Speaking & Accent Precision</span>
+              </div>
+
+              <div class="voice-target-box">
+                <p class="target-label">Speak this sentence clearly into your microphone:</p>
+                <h3 id="target-speaking-text" class="target-text">"She is a dedicated student."</h3>
+                <button id="btn-play-reference-voice" class="btn-icon">
+                  <i class="fa-solid fa-volume-high"></i> Play Model Pronunciation
+                </button>
+              </div>
+
+              <!-- MIC ACTION AREA -->
+              <div class="mic-controls">
+                <button id="btn-start-mic" class="mic-button-3d">
+                  <i class="fa-solid fa-microphone"></i>
+                </button>
+                <p id="mic-status" class="mic-status">Tap microphone to start speaking</p>
+              </div>
+
+              <div id="speech-recognition-result" class="speech-result-box">
+                <p class="result-label">You Said:</p>
+                <div id="speech-transcript" class="transcript-text">...</div>
+              </div>
+
+              <div id="step3-feedback" class="feedback-msg"></div>
+
+              <div class="card-actions">
+                <button id="btn-next-to-step4" class="btn-3d btn-primary" disabled>
+                  Continue to Step 4 <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: STRICT 6-QUESTION IELTS QUIZ LOOP -->
+          <div id="step-4" class="step-content">
+            <div class="quiz-card card-3d">
+              <div class="card-header">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Strict IELTS Assessment Loop (6 Questions)</span>
+              </div>
+
+              <div class="quiz-status-bar">
+                <span id="quiz-question-counter">Question 1 of 6</span>
+                <span id="quiz-error-tracker">Mistakes saved for auto-retry</span>
+              </div>
+
+              <!-- QUIZ QUESTION CONTAINER -->
+              <div id="quiz-question-container" class="quiz-question-container">
+                <!-- Dynamic Question render -->
+              </div>
+
+              <div id="step4-feedback" class="feedback-msg"></div>
+
+              <div class="card-actions">
+                <button id="btn-submit-quiz-answer" class="btn-3d btn-success">
+                  Submit Answer <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STRICT COMPLETE DAY ACTION (HIDDEN UNTIL ALL 4 STEPS CLEAR) -->
+          <div id="complete-day-banner" class="complete-day-banner hidden">
+            <div class="success-pop-card">
+              <i class="fa-solid fa-award reward-icon"></i>
+              <h3>Day Completed Successfully!</h3>
+              <p>You have mastered all 4 learning stages for this day with high accuracy.</p>
+              <button id="btn-finish-day" class="btn-3d btn-gold">
+                <i class="fa-solid fa-circle-check"></i> Claim XP & Unlock Next Day
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. DASHBOARD TAB (SCRIBBR & PUNCTUATION GUIDE) ================= -->
+    <section id="dashboard-tab" class="tab-content">
+      <div class="dashboard-wrapper">
+        <h2 class="section-title"><i class="fa-solid fa-cubes"></i> Interactive Grammar & Rules Hub</h2>
+        <p class="section-desc">Based on Scribbr Verbs Guide & The Punctuation Guide standard. Click any card to expand deep rules.</p>
+
+        <!-- SUB-TABS: VERBS VS PUNCTUATION -->
+        <div class="dashboard-subnav">
+          <button class="dash-sub-btn active" data-dash="verbs-view">
+            <i class="fa-solid fa-font"></i> Auxiliary Verbs & Matrix
+          </button>
+          <button class="dash-sub-btn" data-dash="punctuation-view">
+            <i class="fa-solid fa-quote-left"></i> Complete Punctuation Rules
+          </button>
+        </div>
+
+        <!-- VERBS MATRIX VIEW -->
+        <div id="verbs-view" class="dash-panel active">
+          <div class="cards-grid">
+            
+            <div class="interactive-card card-3d" data-verb-type="be">
+              <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+              <h3>To Be Verbs</h3>
+              <p class="preview-text">am, is, are, was, were, be, being, been</p>
+              <button class="btn-3d btn-sm btn-secondary">Explore Interactive Matrix</button>
+            </div>
+
+            <div class="interactive-card card-3d" data-verb-type="have">
+              <div class="card-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+              <h3>To Have Verbs</h3>
+              <p class="preview-text">has, have, had, having</p>
+              <button class="btn-3d btn-sm btn-secondary">Explore Interactive Matrix</button>
+            </div>
+
+            <div class="interactive-card card-3d" data-verb-type="modals">
+              <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h3>Modal Auxiliaries</h3>
+              <p class="preview-text">can, could, may, might, must, should, would</p>
+              <button class="btn-3d btn-sm btn-secondary">Explore Interactive Matrix</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PUNCTUATION GUIDE VIEW -->
+        <div id="punctuation-view" class="dash-panel">
+          <div class="cards-grid">
+            
+            <div class="interactive-card card-3d" data-punct="period">
+              <div class="card-icon">.</div>
+              <h3>The Period / Full Stop</h3>
+              <p class="preview-text">Sentence completions, abbreviations, and IELTS band writing rules.</p>
+              <button class="btn-3d btn-sm btn-secondary">Read Detailed Guide</button>
+            </div>
+
+            <div class="interactive-card card-3d" data-punct="comma">
+              <div class="card-icon">,</div>
+              <h3>The Comma</h3>
+              <p class="preview-text">Clause separation, introductory phrases, and serial lists.</p>
+              <button class="btn-3d btn-sm btn-secondary">Read Detailed Guide</button>
+            </div>
+
+            <div class="interactive-card card-3d" data-punct="apostrophe">
+              <div class="card-icon">'</div>
+              <h3>The Apostrophe</h3>
+              <p class="preview-text">Possession vs. contractions in formal academic writing.</p>
+              <button class="btn-3d btn-sm btn-secondary">Read Detailed Guide</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 3. LEXICON DICTIONARY TAB ================= -->
+    <section id="dictionary-tab" class="tab-content">
+      <div class="dictionary-wrapper">
+        <h2 class="section-title"><i class="fa-solid fa-book-atlas"></i> IELTS Master Lexicon & Mistake Bank</h2>
+        
+        <!-- SEARCH BOX -->
+        <div class="search-box-card card-3d">
+          <div class="search-input-group">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="dict-search-input" placeholder="Enter any English word (e.g., Diligent, Academic, Substantial)...">
+            <button id="btn-search-dict" class="btn-3d btn-primary">Search Lexicon</button>
+          </div>
+        </div>
+
+        <!-- DICTIONARY RESULTS PANEL -->
+        <div id="dictionary-result-panel" class="dictionary-result-panel hidden">
+          <!-- Dynamic details injected via JS API call -->
+        </div>
+
+        <!-- AUTO-SAVED MISTAKE BANK SECTION -->
+        <div class="mistake-bank-section">
+          <h3 class="subsection-title"><i class="fa-solid fa-triangle-exclamation"></i> Your Auto-Saved Mistake Bank</h3>
+          <p class="section-desc">Quiz questions you answered incorrectly are stored here automatically for targeted revision:</p>
+          <div id="mistake-bank-list" class="mistake-bank-list">
+            <p class="empty-msg">No mistakes recorded yet! Keep up the great practice.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= 4. PROFILE & BAND TAB ================= -->
+    <section id="profile-tab" class="tab-content">
+      <div class="profile-wrapper">
+        <div class="profile-card card-3d">
+          <div class="profile-header">
+            <div class="avatar-circle">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div class="user-meta">
+              <h2>IELTS Candidate Profile</h2>
+              <span class="user-badge">Target: Band 8.0+ Academic</span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-chart-line stat-icon"></i>
+              <div class="stat-val" id="profile-band-score">Band 5.5</div>
+              <div class="stat-lbl">Estimated IELTS Band</div>
+            </div>
+
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-fire stat-icon"></i>
+              <div class="stat-val" id="profile-streak">0 Days</div>
+              <div class="stat-lbl">Active Streak</div>
+            </div>
+
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-bolt stat-icon"></i>
+              <div class="stat-val" id="profile-xp">0</div>
+              <div class="stat-lbl">Total XP Earned</div>
+            </div>
+
+            <div class="stat-box card-3d">
+              <i class="fa-solid fa-bullseye stat-icon"></i>
+              <div class="stat-val" id="profile-accuracy">0%</div>
+              <div class="stat-lbl">Speaking & Quiz Precision</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL POPUP FOR EXPANDABLE RULES -->
+  <div id="rule-modal" class="modal-overlay hidden">
+    <div class="modal-content card-3d">
+      <button id="btn-close-modal" class="btn-close">&times;</button>
+      <div id="modal-body">
+        <!-- Dynamic deep rule content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript File Link -->
+  <script src="lessons-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
